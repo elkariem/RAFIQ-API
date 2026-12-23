@@ -1,0 +1,82 @@
+[
+  {
+    "Title": "C# Fundamentals",
+    "Description": "Learn the fundamentals of C# programming, including variables, data types, control flow, methods, and object-oriented programming.",
+    "ThumbnailStorageKey": "csharp-fundamentals.jpg",
+    "OnlineCoursePrice": 500,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "Object-Oriented Programming in C#",
+    "Description": "Master object-oriented programming concepts including encapsulation, inheritance, polymorphism, abstraction, and interfaces.",
+    "ThumbnailStorageKey": "oop-csharp.jpg",
+    "OnlineCoursePrice": 650,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "LINQ in C#",
+    "Description": "Learn how to query, filter, sort, group, and transform collections using LINQ with practical examples.",
+    "ThumbnailStorageKey": "linq-csharp.jpg",
+    "OnlineCoursePrice": 450,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "SQL Server for Beginners",
+    "Description": "Learn relational database concepts, SQL queries, joins, subqueries, stored procedures, and database design.",
+    "ThumbnailStorageKey": "sql-server.jpg",
+    "OnlineCoursePrice": 550,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "ASP.NET Core Web API",
+    "Description": "Build professional RESTful APIs using ASP.NET Core, including controllers, routing, middleware, dependency injection, and validation.",
+    "ThumbnailStorageKey": "aspnet-core-api.jpg",
+    "OnlineCoursePrice": 900,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "Entity Framework Core",
+    "Description": "Learn database operations using Entity Framework Core, including Code First, migrations, relationships, LINQ queries, and performance optimization.",
+    "ThumbnailStorageKey": "entity-framework-core.jpg",
+    "OnlineCoursePrice": 750,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "Clean Architecture with .NET",
+    "Description": "Understand Clean Architecture principles and learn how to build maintainable and scalable applications using ASP.NET Core.",
+    "ThumbnailStorageKey": "clean-architecture.jpg",
+    "OnlineCoursePrice": 1000,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "RESTful API Authentication and Authorization",
+    "Description": "Implement secure authentication and authorization using ASP.NET Core Identity, JWT, roles, claims, and refresh tokens.",
+    "ThumbnailStorageKey": "jwt-authentication.jpg",
+    "OnlineCoursePrice": 700,
+    "CourseCategoryId":27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "Redis Caching with ASP.NET Core",
+    "Description": "Learn Redis fundamentals and integrate distributed caching into ASP.NET Core applications to improve performance.",
+    "ThumbnailStorageKey": "redis-caching.jpg",
+    "OnlineCoursePrice": 600,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  },
+  {
+    "Title": "Full Stack Development with .NET and React",
+    "Description": "Build full-stack web applications by integrating ASP.NET Core Web APIs with React, covering API integration, authentication, and application architecture.",
+    "ThumbnailStorageKey": "dotnet-react.jpg",
+    "OnlineCoursePrice": 1200,
+    "CourseCategoryId": 27,
+    "InstructorId": "d342bcf1-e8b3-4d95-9b03-1eaaa9a8fd9e"
+  }
+]
