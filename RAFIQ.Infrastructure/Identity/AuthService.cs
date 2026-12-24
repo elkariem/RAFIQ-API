@@ -57,7 +57,7 @@ namespace RAFIQ.Infrastructure.Identity
 
             var newUser = new AppUser()
             {
-                UserName = model.UserName,
+                UserName = model.UserName.Replace(" ", "_"),
                 Email = model.Email,
                 PhoneNumber = model.PhoneNumber
             };
