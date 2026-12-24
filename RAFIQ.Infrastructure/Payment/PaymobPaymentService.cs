@@ -107,10 +107,10 @@ namespace RAFIQ.Infrastructure.Payment
                 return new ServiceResult<InitiatePaymentResponse>() { Succeeded = false, Message = "This payment is not pending." };
 
             // 9. Check Unknown Payment Attempts
-            var unknownAttempt = payment.PaymentAttempts.FirstOrDefault(x => x.Status == PaymentAttemptStatus.Unknown);
+            //var unknownAttempt = payment.PaymentAttempts.FirstOrDefault(x => x.Status == PaymentAttemptStatus.Unknown);
 
-            if (unknownAttempt is not null)
-                return new ServiceResult<InitiatePaymentResponse>() {Succeeded = false, Message = "A previous payment attempt has an unknown result. Please contact support before trying again." };
+            //if (unknownAttempt is not null)
+            //    return new ServiceResult<InitiatePaymentResponse>() {Succeeded = false, Message = "A previous payment attempt has an unknown result. Please contact support before trying again." };
 
             //10. Check Pending Payment Attempts
             var pendingAttempt = payment.PaymentAttempts.FirstOrDefault(x => x.Status == PaymentAttemptStatus.Pending);
@@ -199,7 +199,7 @@ namespace RAFIQ.Infrastructure.Payment
             }
             catch (Exception ex)
             {
-                paymentAttempt.Status = PaymentAttemptStatus.Unknown;
+                //paymentAttempt.Status = PaymentAttemptStatus.Unknown;
 
                 paymentAttempt.FailureReason = "The payment gateway response was not received. The payment result is unknown.";
 

@@ -72,13 +72,13 @@ namespace RAFIQ.APIs
                 app.UseSwaggerMiddlewares();
             }
 
+            app.UseCors("AllowFrontend");
+
             app.UseStaticFiles();
 
             app.UseStatusCodePagesWithReExecute("/errors/{0}");
 
             app.UseHttpsRedirection();
-
-            app.UseCors("AllowFrontend");
 
             app.UseAuthentication();
 

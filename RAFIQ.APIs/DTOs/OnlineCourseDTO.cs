@@ -7,6 +7,7 @@ namespace RAFIQ.APIs.DTOs
         public string Title { get; set; }
         public string Description { get; set; }
         public IFormFile Thumbnail { get; set; }
+        [Range(typeof(decimal), "50", "79228162514264337593543950335", ErrorMessage = "Online course price must be greater than 49.")]
         public decimal OnlineCoursePrice { get; set; }
         [Range(1, int.MaxValue, ErrorMessage = "CourseCategoryId must be greater than 0.")]
         public int CourseCategoryId { get; set; }

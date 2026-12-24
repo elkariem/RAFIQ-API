@@ -40,8 +40,8 @@ namespace RAFIQ.APIs.Controllers
             return Ok(result.Data);
         }
 
-        [HttpPost("confirm-email")]
-        public async Task<ActionResult<string>> ConfirmEmail(ConfirmEmailDTO model)
+        [HttpGet("confirm-email")]
+        public async Task<ActionResult<string>> ConfirmEmail([FromQuery] ConfirmEmailDTO model)
         {
             var result = await _authService.ConfirmEmailAsync(model);
 

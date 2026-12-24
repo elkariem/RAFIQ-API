@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using RAFIQ.APIs.Errors;
 using RAFIQ.Application.DTOs.Dashboards;
 using RAFIQ.Application.DTOs.NewFolder;
 using RAFIQ.Application.DTOs.Profiles;
@@ -25,7 +26,10 @@ namespace RAFIQ.APIs.Controllers
         {
             var userId =  User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var dashboard =  await _dashboardService.GetAdminDashboardAsync(userId);
+            var dashboard = await _dashboardService.GetAdminDashboardAsync(userId);
+
+            if (dashboard is null)
+                return Unauthorized(new ApiResponse(401, "User account not found."));
 
             return Ok(dashboard);
         }
@@ -38,6 +42,9 @@ namespace RAFIQ.APIs.Controllers
 
             var dashboard = await _dashboardService.GetInstructorDashboardAsync(userId);
 
+            if (dashboard is null)
+                return Unauthorized(new ApiResponse(401, "User account not found."));
+
             return Ok(dashboard);
         }
 
@@ -48,6 +55,9 @@ namespace RAFIQ.APIs.Controllers
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             var dashboard = await _dashboardService.GetStudentDashboardAsync(userId);
+
+            if (dashboard is null)
+                return Unauthorized(new ApiResponse(401, "User account not found."));
 
             return Ok(dashboard);
         }

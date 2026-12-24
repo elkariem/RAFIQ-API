@@ -34,6 +34,8 @@ namespace RAFIQ.Infrastructure.Services.Storage
                 }
             };
 
+            video.Position = 0;
+
             await blobClient.UploadAsync(video, options, cancellationToken);
 
             return storageKey;

@@ -86,7 +86,10 @@ namespace RAFIQ.APIs.Extentions
             {
                 options.AddPolicy("AllowFrontend", policy =>
                 {
-                    policy.WithOrigins("https://rafiq-frontend-gilt.vercel.app")
+                    policy.WithOrigins(
+                            "https://rafiq-frontend-gilt.vercel.app",
+                            "http://localhost:5173",
+                            "http://127.0.0.1:5173")
                           .AllowAnyHeader()
                           .AllowAnyMethod();
                 });

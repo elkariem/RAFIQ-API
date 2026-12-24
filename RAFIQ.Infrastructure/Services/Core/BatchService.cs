@@ -87,7 +87,7 @@ namespace RAFIQ.Infrastructure.Services.Core
 
         public async Task<ServiceResult<BatchResponse>> AddBatchAsync(BatchModel model)
         {
-            var realInstructor = _userManager.FindByIdAsync(model.InstructorId);
+            var realInstructor = await _userManager.FindByIdAsync(model.InstructorId);
 
             if (realInstructor is null)
                 return new ServiceResult<BatchResponse>() { Succeeded = false, Message = "Instructor is not found" };

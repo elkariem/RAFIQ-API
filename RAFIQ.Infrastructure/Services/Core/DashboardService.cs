@@ -35,8 +35,15 @@ namespace RAFIQ.Infrastructure.Services.Core
             _mapper = mapper;
             _userManager = userManager;
         }
-        public async Task<AdminDashboard> GetAdminDashboardAsync(string userId)
+        public async Task<AdminDashboard?> GetAdminDashboardAsync(string userId)
         {
+            if (string.IsNullOrWhiteSpace(userId))
+                return null;
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user is null)
+                return null;
+
             var spec = new InstructorApplicationSpecifications(ApplicationStauts.Pending);
 
             var applicationsPending = await _rafiqUnitOfWork.Repository<InstructorApplication>().GetCountWithSpecAsync(spec);
@@ -53,8 +60,6 @@ namespace RAFIQ.Infrastructure.Services.Core
 
             var instructors = await _userManager.GetUsersInRoleAsync("Instructor");
 
-            var user = await _userManager.FindByIdAsync(userId); 
-
             var dashboard = new AdminDashboard
             {
                 Id = user.Id,
@@ -70,8 +75,15 @@ namespace RAFIQ.Infrastructure.Services.Core
             return dashboard;
         }
 
-        public async Task<InstructorDashboard> GetInstructorDashboardAsync(string userId)
+        public async Task<InstructorDashboard?> GetInstructorDashboardAsync(string userId)
         {
+            if (string.IsNullOrWhiteSpace(userId))
+                return null;
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user is null)
+                return null;
+
             var courseSpec = new OnlineCourseWithRelatedDataSpecifications(userId);
 
             var courses = await _rafiqUnitOfWork.Repository<OnlineCourse>().GetAllWithSpecAsync(courseSpec);
@@ -92,8 +104,6 @@ namespace RAFIQ.Infrastructure.Services.Core
 
             var batchEnrollments = await _rafiqUnitOfWork.Repository<Enrollment>().GetCountWithSpecAsync(batchEnrollSpec);
 
-            var user = await _userManager.FindByIdAsync(userId);
-
             var instructorDashboard = new InstructorDashboard()
             {
                 Id = user.Id,
@@ -110,8 +120,15 @@ namespace RAFIQ.Infrastructure.Services.Core
             return instructorDashboard;
         }
 
-        public async Task<StudentDashboard> GetStudentDashboardAsync(string userId)
+        public async Task<StudentDashboard?> GetStudentDashboardAsync(string userId)
         {
+            if (string.IsNullOrWhiteSpace(userId))
+                return null;
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user is null)
+                return null;
+
             var onlineEnrollSpec = new OnlineEnrollmentSpecifications(userId);
 
             var onlineEnrollments = await _rafiqUnitOfWork.Repository<Enrollment>().GetAllWithSpecAsync(onlineEnrollSpec);
@@ -132,9 +149,6 @@ namespace RAFIQ.Infrastructure.Services.Core
             var batchSpec = new BatchWithRelatedDataSpecification(batchesIds);
 
             var batches = await _rafiqUnitOfWork.Repository<Batch>().GetAllWithSpecAsync(batchSpec);
-
-
-            var user = await _userManager.FindByIdAsync(userId);
 
             var studentDashboard = new StudentDashboard()
             {

@@ -11,8 +11,8 @@ namespace RAFIQ.Application.Services.Core
 {
     public interface IDashboardService
     {
-        Task<AdminDashboard> GetAdminDashboardAsync(string userId);
-        Task<InstructorDashboard> GetInstructorDashboardAsync(string userId);
-        Task<StudentDashboard> GetStudentDashboardAsync(string userId);
+        Task<AdminDashboard?> GetAdminDashboardAsync(string userId);
+        Task<InstructorDashboard?> GetInstructorDashboardAsync(string userId);
+        Task<StudentDashboard?> GetStudentDashboardAsync(string userId);
     }
 }

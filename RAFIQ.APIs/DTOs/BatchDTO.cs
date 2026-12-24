@@ -1,6 +1,7 @@
 ﻿using RAFIQ.Application.DTOs.Course.Online;
 using RAFIQ.Domain.Entities.CourseModule.Offline;
 using RAFIQ.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace RAFIQ.APIs.DTOs
 {
@@ -14,6 +15,7 @@ namespace RAFIQ.APIs.DTOs
         public DateTime EndDate { get; set; }
         public LocationSnapShot LocationSnapShot { get; set; }
 
+        [Range(typeof(decimal), "50", "79228162514264337593543950335", ErrorMessage = "Bath price must be greater than 49.")]
         public decimal Price { get; set; }
         public BatchStatus BatchStatus { get; set; }
         public int MaxCapacity { get; set; }

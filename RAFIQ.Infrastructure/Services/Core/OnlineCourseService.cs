@@ -194,8 +194,6 @@ namespace RAFIQ.Infrastructure.Services.Core
 
             try
             {
-                model.VideoSnapshot.Video.Position = 0;
-
                 storageKey = await _videoStorageService.UploadAsync(model.VideoSnapshot.Video, model.VideoSnapshot.ContentType, model.VideoSnapshot.Name);
 
                 var lesson = new Lesson()

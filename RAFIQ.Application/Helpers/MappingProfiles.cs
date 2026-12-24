@@ -54,7 +54,7 @@ namespace RAFIQ.Application.Helpers
             CreateMap<JobRole, JobRoleResponse>();
 
             CreateMap<InstructorApplication, ApplicationResponse>()
-                .ForMember(dest => dest.ResumeURL, opt => opt.MapFrom(src => $"/api/InstructorApplications/{src.Id}/resume"))
+                .ForMember(dest => dest.ResumeURL, opt => opt.MapFrom(src => $"/api/v1/InstructorApplications/{src.Id}/resume"))
                 .ForMember(dest => dest.JobRole, opt => opt.MapFrom(src => src.JobRole.Name))
                 .ForMember(dest => dest.InstructorId, opt => opt.MapFrom(src => src.UserId));
 
