@@ -25,8 +25,8 @@ namespace RAFIQ.Infrastructure.Persistence.Data.Config
                 .HasForeignKey(batchSchedule => batchSchedule.BatchId);
 
             builder.HasOne<AppUser>()
-                .WithOne()
-                .HasForeignKey<Batch>(batch => batch.InstructorId);
+                .WithMany()
+                .HasForeignKey(batch => batch.InstructorId);
 
             builder.OwnsOne(batch => batch.LocationSnapShot);
 

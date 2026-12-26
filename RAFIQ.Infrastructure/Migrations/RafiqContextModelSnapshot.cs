@@ -205,8 +205,8 @@ namespace RAFIQ.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
 
                     b.Property<string>("InstructorId")
                         .IsRequired()
@@ -221,8 +221,8 @@ namespace RAFIQ.Infrastructure.Migrations
                     b.Property<int>("Round")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
 
                     b.Property<string>("ThumbnailStorageKey")
                         .IsRequired()
@@ -232,8 +232,7 @@ namespace RAFIQ.Infrastructure.Migrations
 
                     b.HasIndex("CourseCategoryId");
 
-                    b.HasIndex("InstructorId")
-                        .IsUnique();
+                    b.HasIndex("InstructorId");
 
                     b.ToTable("Batches");
                 });
@@ -877,8 +876,8 @@ namespace RAFIQ.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("RAFIQ.Infrastructure.Identity.AppUser", null)
-                        .WithOne()
-                        .HasForeignKey("RAFIQ.Domain.Entities.CourseModule.Offline.Batch", "InstructorId")
+                        .WithMany()
+                        .HasForeignKey("InstructorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

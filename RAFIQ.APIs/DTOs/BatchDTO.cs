@@ -11,8 +11,8 @@ namespace RAFIQ.APIs.DTOs
         public string Description { get; set; }
         public IFormFile ThumbnailSnapshot { get; set; } //file with data
         public int Round { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateOnly StartDate { get; set; }
+        public DateOnly EndDate { get; set; }
         public LocationSnapShot LocationSnapShot { get; set; }
 
         [Range(typeof(decimal), "50", "79228162514264337593543950335", ErrorMessage = "Bath price must be greater than 49.")]

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -49,7 +49,7 @@ namespace RAFIQ.APIs.Controllers
         }
 
         [HttpGet("student")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<StudentDashboard>> StudentDashboard()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

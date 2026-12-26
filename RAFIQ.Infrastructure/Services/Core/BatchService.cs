@@ -92,6 +92,13 @@ namespace RAFIQ.Infrastructure.Services.Core
             if (realInstructor is null)
                 return new ServiceResult<BatchResponse>() { Succeeded = false, Message = "Instructor is not found" };
 
+            var instructorBatchSpec = new InstructorActiveBatchSpecification(model.InstructorId, model.StartDate);
+
+            var existingBatch = await _rafiqUnitOfWork.Repository<Batch>().GetByIdWithSpecAsync(instructorBatchSpec);
+
+            if (existingBatch is not null)
+                return new ServiceResult<BatchResponse>() {Succeeded = false, Message = "Instructor is already assigned to another batch during this period."};
+
             var validatorResult = await _thumbValidator.ValidateAsync(model.ThumbnailSnapshot);
 
             if (!validatorResult.IsValid)
@@ -167,7 +174,7 @@ namespace RAFIQ.Infrastructure.Services.Core
             if (model.StartTime >= model.EndTime)
                 return new ServiceResult<BatchScheduleResponse>() { Succeeded = false, Message = "Start time must be before end time." };
 
-            var spec = new BatchScheduleConflictSpecification(model.BatchId, realBatch.InstructorId, realBatch.LocationSnapShot.LocationName, model.Day, model.StartTime, model.EndTime);
+            var spec = new BatchScheduleConflictSpecification(model.BatchId, model.Day, model.StartTime, model.EndTime);
 
             var conflictingSchedules = await _rafiqUnitOfWork.Repository<BatchSchedule>().GetAllWithSpecAsync(spec);
 
@@ -300,6 +307,7 @@ namespace RAFIQ.Infrastructure.Services.Core
                 }
 
                 existingEnrollment.EnrollmentStatus = EnrollmentStatus.Active;
+                batch.Capacity++;
             }
             else
             {

@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using FFMpegCore;
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
@@ -243,16 +243,15 @@ namespace RAFIQ.Infrastructure.Services.Core
 
             var enrollSpec = new OnlineEnrollmentSpecifications(userId, crsId);
 
-            var enroll = _rafiqUnitOfWork.Repository<Enrollment>().GetByIdWithSpecAsync(enrollSpec);
+            var enroll = await _rafiqUnitOfWork.Repository<Enrollment>().GetByIdWithSpecAsync(enrollSpec);
 
             if (enroll is null)
             {
                 var courseSpec = new OnlineCourseWithRelatedDataSpecifications(userId, crsId);
-
-                var course = _rafiqUnitOfWork.Repository<OnlineCourse>().GetByIdWithSpecAsync(courseSpec);
+                var course = await _rafiqUnitOfWork.Repository<OnlineCourse>().GetByIdWithSpecAsync(courseSpec);
 
                 if (course is null)
-                    return new ServiceResult<string>() { Succeeded = true, Message = "It's not allow to access the lesson" };
+                    return new ServiceResult<string>() { Succeeded = false, Message = "It's not allow to access the lesson" };
             }
 
             var videoUrl = await _videoStorageService.GenerateReadSasUrlAsync(lesson.VideoStorageKey, clientIp, expirationMinutes: 15);

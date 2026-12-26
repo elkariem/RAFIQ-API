@@ -10,22 +10,11 @@ namespace RAFIQ.Application.Persistence.Specifications.Batch
 {
     public class BatchScheduleConflictSpecification: BaseSpecification<BatchSchedule>
     {
-        public BatchScheduleConflictSpecification(
-            int batchId,
-            string instructorId,
-            string locationName,
-            DaysOfWeek day,
-            TimeOnly startTime,
-            TimeOnly endTime)
-            : base(schedule =>
-                schedule.Day == day &&
-                startTime < schedule.EndTime &&
-                endTime > schedule.StartTime &&
-                (
-                    schedule.BatchId == batchId ||
-                    schedule.Batch.InstructorId == instructorId ||
-                    schedule.Batch.LocationSnapShot.LocationName == locationName
-                ))
+        public BatchScheduleConflictSpecification(int batchId, DaysOfWeek day, TimeOnly startTime, TimeOnly endTime)
+        : base(schedule => schedule.BatchId == batchId &&
+            schedule.Day == day &&
+            startTime < schedule.EndTime &&
+            endTime > schedule.StartTime)
         {
         }
     }

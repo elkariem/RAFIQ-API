@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RAFIQ.APIs.DTOs;
 using RAFIQ.APIs.Errors;
@@ -137,7 +137,7 @@ namespace RAFIQ.APIs.Controllers
 
         #region Enrollment
         [HttpPost("{courseId:int}/online-order")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<OnlineOrderResponse>> AddOrderForOnlineEnrollment(int courseId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -167,7 +167,7 @@ namespace RAFIQ.APIs.Controllers
         #region Progress
 
         [HttpGet("{courseId:int}/student-course-progress")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<StudentCourseProgressResponse>> GetStudentCourseProgress(int courseId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -181,7 +181,7 @@ namespace RAFIQ.APIs.Controllers
         }
 
         [HttpGet("lessons/{lessonId:int}/student-lesson-progress")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<StudentLessonProgressResponse>> GetStudentLessonProgress(int lessonId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -195,7 +195,7 @@ namespace RAFIQ.APIs.Controllers
         }
 
         [HttpPost("lessons/student-lesson-progress")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<StudentLessonProgressResponse>> AddStudentLessonProgress(AutoStudentLessonProgressDTO model)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -216,7 +216,7 @@ namespace RAFIQ.APIs.Controllers
         }
 
         [HttpPost("lessons/mark-isCompleted-lesson")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<StudentLessonProgressResponse>> MarkAsIsCompleted(MarkStudentLessonProgressDTO model)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -250,7 +250,7 @@ namespace RAFIQ.APIs.Controllers
         }
 
         [HttpPost("course-review")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<CourseReviewResponse>> AddReview(CourseReviewDTO model)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -272,7 +272,7 @@ namespace RAFIQ.APIs.Controllers
         }
 
         [HttpPut("course-review")]
-        [Authorize(Roles = "Student")]
+        [Authorize(Roles = "Student,Instructor")]
         public async Task<ActionResult<CourseReviewResponse>> UpdateReview(UpdateCourseReviewDTO model)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);

@@ -38,7 +38,8 @@ namespace RAFIQ.Application.Helpers
 
             CreateMap<Order, OnlineOrderResponse>();
 
-            CreateMap<Enrollment, OnlineEnrollmentResponse>();
+            CreateMap<Enrollment, OnlineEnrollmentResponse>()
+                .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.EnrollmentDate));
 
             CreateMap<Batch, BatchResponse>()
                 .ForMember(dest => dest.Thumbnail, opt => opt.MapFrom<BatchThumbnailUrlResolver>())
@@ -49,7 +50,8 @@ namespace RAFIQ.Application.Helpers
 
             CreateMap<Order, BatchOrderResponse>();
 
-            CreateMap<Enrollment, BatchEnrollmentResponse>();
+            CreateMap<Enrollment, BatchEnrollmentResponse>()
+                .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.EnrollmentDate));
 
             CreateMap<JobRole, JobRoleResponse>();
 

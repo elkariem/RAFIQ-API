@@ -14,8 +14,8 @@ namespace RAFIQ.Domain.Entities.CourseModule.Offline
         public string ThumbnailStorageKey { get; set; }
         public int Round { get; set; }
         public CourseType CourseType { get; set; } = CourseType.Offline;
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateOnly StartDate { get; set; }
+        public DateOnly EndDate { get; set; }
         public LocationSnapShot LocationSnapShot { get; set; }
         public decimal Price { get; set; }
         public BatchStatus BatchStatus { get; set; } = BatchStatus.Available;

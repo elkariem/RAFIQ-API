@@ -15,8 +15,8 @@ namespace RAFIQ.Application.DTOs.Course.Batch
         public string Description { get; set; }
         public string Thumbnail { get; set; }
         public int Round { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateOnly StartDate { get; set; }
+        public DateOnly EndDate { get; set; }
         public string LocationName { get; set; }
         public string? GoogleMapsURL { get; set; }
         public double Price { get; set; }
