@@ -79,8 +79,9 @@ namespace RAFIQ.Infrastructure.Identity
 
             var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
+            var frontendBaseUrl = (_configuration["FrontendBaseUrl"] ?? _configuration["ApiBaseUrl"] ?? string.Empty).TrimEnd('/') + "/";
             var confirmationLink =
-                $"{_configuration["ApiBaseUrl"]}api/v1/Account/confirm-email" +
+                $"{frontendBaseUrl}confirm-email" +
                 $"?userId={Uri.EscapeDataString(newUser.Id)}" +
                 $"&token={Uri.EscapeDataString(encodedToken)}";
 
@@ -188,8 +189,9 @@ namespace RAFIQ.Infrastructure.Identity
 
             var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
+            var frontendBaseUrl = (_configuration["FrontendBaseUrl"] ?? _configuration["ApiBaseUrl"] ?? string.Empty).TrimEnd('/') + "/";
             var confirmationLink =
-                $"{_configuration["ApiBaseUrl"]}api/v1/Account/confirm-email" +
+                $"{frontendBaseUrl}confirm-email" +
                 $"?userId={Uri.EscapeDataString(user.Id)}" +
                 $"&token={Uri.EscapeDataString(encodedToken)}";
 
@@ -211,8 +213,9 @@ namespace RAFIQ.Infrastructure.Identity
 
             var encodedToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
+            var frontendBaseUrl = (_configuration["FrontendBaseUrl"] ?? _configuration["ApiBaseUrl"] ?? string.Empty).TrimEnd('/') + "/";
             var resetLink =
-                $"{_configuration["ApiBaseUrl"]}api/v1/Account/reset-password" +
+                $"{frontendBaseUrl}reset-password" +
                 $"?userId={Uri.EscapeDataString(user.Id)}" +
                 $"&token={Uri.EscapeDataString(encodedToken)}";
 

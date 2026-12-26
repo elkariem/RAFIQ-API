@@ -113,13 +113,13 @@ namespace RAFIQ.Infrastructure.Services.Core
 
             var instructor = await _userManager.FindByIdAsync(application.UserId);
 
+            var profileSpec = new StudentProfileSpecification(application.UserId);
+
+            var profile = await _rafiqUnitOfWork.Repository<Domain.Entities.StudentModule.StudentProfile>().GetByIdWithSpecAsync(profileSpec);
+
             if (status == ApplicationStauts.Approved)
             {
                 await _userManager.AddToRoleAsync(instructor, "Instructor");
-
-                var profileSpec = new StudentProfileSpecification(application.UserId);
-
-                var profile = await _rafiqUnitOfWork.Repository<Domain.Entities.StudentModule.StudentProfile>().GetByIdWithSpecAsync(profileSpec);
 
                 if (application.WorkPreference == WorkPreference.Onsite)
                     profile.Role = "Instructor:Onsite";
@@ -127,10 +127,13 @@ namespace RAFIQ.Infrastructure.Services.Core
                     profile.Role = "Instructor:Remote";
             }
             else if (status == ApplicationStauts.Rejected)
+            {
                 if (await _userManager.IsInRoleAsync(instructor, "Instructor"))
+                {
                     await _userManager.RemoveFromRoleAsync(instructor, "Instructor");
-
-          
+                    profile.Role = "Student";
+                }
+            }
 
             await _rafiqUnitOfWork.CompleteAsync();
 
