@@ -320,6 +320,7 @@ namespace RAFIQ.Infrastructure.Services.Core
                 };
 
                 await _rafiqUnitOfWork.Repository<Enrollment>().AddAsync(enrollment);
+                batch.Capacity++;
             }
 
             return new ServiceResult<bool>
