@@ -99,6 +99,9 @@ namespace RAFIQ.Infrastructure.Services.Core
             if (existingBatch is not null)
                 return new ServiceResult<BatchResponse>() {Succeeded = false, Message = "Instructor is already assigned to another batch during this period."};
 
+            if (model.StartDate >= model.EndDate)
+                return new ServiceResult<BatchResponse>() { Succeeded = false, Message = "Start Date must be before end date." };
+
             var validatorResult = await _thumbValidator.ValidateAsync(model.ThumbnailSnapshot);
 
             if (!validatorResult.IsValid)
