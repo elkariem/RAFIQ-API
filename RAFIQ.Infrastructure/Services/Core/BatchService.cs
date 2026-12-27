@@ -85,14 +85,14 @@ namespace RAFIQ.Infrastructure.Services.Core
             return new ServiceResult<PaginationResponse<BatchResponse>>(){ Succeeded = true, Data = response };
         }
 
-        public async Task<ServiceResult<BatchResponse>> AddBatchAsync(BatchModel model)
+        public async Task<ServiceResult<BatchResponse>> AddBatchAsync(BatchModel model)  
         {
             var realInstructor = await _userManager.FindByIdAsync(model.InstructorId);
 
             if (realInstructor is null)
                 return new ServiceResult<BatchResponse>() { Succeeded = false, Message = "Instructor is not found" };
 
-            var instructorBatchSpec = new InstructorActiveBatchSpecification(model.InstructorId, model.StartDate);
+            var instructorBatchSpec = new InstructorActiveBatchSpecification(model.InstructorId, model.StartDate, model.EndDate);
 
             var existingBatch = await _rafiqUnitOfWork.Repository<Batch>().GetByIdWithSpecAsync(instructorBatchSpec);
 
